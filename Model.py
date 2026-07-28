@@ -3,7 +3,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer, CountVectorizer
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import FeatureUnion
-
+import joblib
 dataframe = pandas.read_csv("miniSentences.csv")
 sentence_df = dataframe['sentence']
 tags_df = dataframe['Tag']
@@ -27,3 +27,4 @@ accuracy=model.score(ngrams_test,y_test)
 
 print(accuracy)
 
+joblib.dump(model, 'model.pkl')
